@@ -1,18 +1,12 @@
-/**
- * Sample React Native App
- * https://github.com/facebook/react-native
- *
- * @format
- */
-
-import { NewAppScreen } from '@react-native/new-app-screen';
-import { StatusBar, StyleSheet, useColorScheme, View } from 'react-native';
-import {
-  SafeAreaProvider,
-  useSafeAreaInsets,
-} from 'react-native-safe-area-context';
+import React, { useEffect } from 'react';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import * as Sentry from '@sentry/react-native';
 import Config from 'react-native-config';
+import { ThemeProvider } from './src/theme/ThemeProvider';
+import { ToastProvider } from './src/components/global/Toast';
+import { AppErrorBoundary } from './src/components/global/AppErrorBoundary';
+import { ComponentGallery } from './src/screens/debug/ComponentGallery';
 
 Sentry.init({
   dsn: Config.SENTRY_DSN,
@@ -20,34 +14,26 @@ Sentry.init({
   environment: Config.ENV,
 });
 
-function App() {
-  const isDarkMode = useColorScheme() === 'dark';
+const App = () => {
+  useEffect(() => {
+    console.log(`Current Environment: ${Config.ENV}`);
+    // 测试 Sentry 错误上报
+    Sentry.captureException(new Error('Sentry Test Error from JTraveller Setup'));
+  }, []);
 
   return (
-    <SafeAreaProvider>
-      <StatusBar barStyle={isDarkMode ? 'light-content' : 'dark-content'} />
-      <AppContent />
-    </SafeAreaProvider>
+    <GestureHandlerRootView style={{ flex: 1 }}>
+      <SafeAreaProvider>
+        <AppErrorBoundary>
+          <ThemeProvider>
+            <ToastProvider>
+              <ComponentGallery />
+            </ToastProvider>
+          </ThemeProvider>
+        </AppErrorBoundary>
+      </SafeAreaProvider>
+    </GestureHandlerRootView>
   );
-}
-
-function AppContent() {
-  const safeAreaInsets = useSafeAreaInsets();
-
-  return (
-    <View style={styles.container}>
-      <NewAppScreen
-        templateFileName="App.tsx"
-        safeAreaInsets={safeAreaInsets}
-      />
-    </View>
-  );
-}
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-  },
-});
+};
 
 export default Sentry.wrap(App);
