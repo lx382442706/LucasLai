@@ -1,0 +1,27 @@
+# Dependencies
+node_modules/
+
+# Expo
+.expo/
+
+# IDE / Editor
+.cursor/
+.idea/
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Build / Logs
+*.log
+dist/
+build/
+
+# Archives (optional - remove if you want to track)
+*.tar.gz
+
+# Environment / Secrets
+.env
+.env.*
+!.env.example

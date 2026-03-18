@@ -1,0 +1,39 @@
+{
+  "expo": {
+    "name": "JTraveller",
+    "slug": "j-traveller",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "newArchEnabled": false,
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.jtraveller.app"
+    },
+    "android": {
+      "package": "com.jtraveller.app"
+    },
+    "web": {
+    },
+    "plugins": [
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "允许访问您的相册以选择头像照片"
+        }
+      ],
+      [
+        "@sentry/react-native/expo",
+        {
+          "organization": "your-org",
+          "project": "j-traveller"
+        }
+      ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "your-project-id"
+      }
+    }
+  }
+}
