@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { StyleSheet, View, ScrollView, Alert, Image, Pressable } from 'react-native';
+import React, { useMemo, useState } from 'react';
+import { StyleSheet, View, ScrollView, Alert, Image, Pressable, useWindowDimensions } from 'react-native';
 import { StackActions } from '@react-navigation/native';
 import { TouchableOpacity } from 'react-native-gesture-handler';
 import * as ImagePicker from 'expo-image-picker';
@@ -40,8 +40,20 @@ const TRAVEL_STYLE_OPTIONS: { label: string; value: UserPreferences['travelStyle
   { label: '城市文化', value: 'culture' },
 ];
 
+const INTEREST_TAG_COLUMNS = 3;
+
 export const OnboardingScreen: React.FC<any> = ({ navigation }) => {
   const { colors } = useAppTheme();
+  const { width: windowWidth } = useWindowDimensions();
+
+  /** 兴趣页：固定列宽，保证每个「标签格」同宽对齐 */
+  const interestTagCellWidth = useMemo(() => {
+    const horizontalPad = SPACING.xxl * 2;
+    const gap = SPACING.md;
+    const inner = windowWidth - horizontalPad;
+    const totalGaps = gap * (INTEREST_TAG_COLUMNS - 1);
+    return Math.max(88, Math.floor((inner - totalGaps) / INTEREST_TAG_COLUMNS));
+  }, [windowWidth]);
   const [step, setStep] = useState(1);
   const [nickname, setNickname] = useState('');
   const [avatar, setAvatar] = useState<string | null>(null);
@@ -173,6 +185,7 @@ export const OnboardingScreen: React.FC<any> = ({ navigation }) => {
         placeholder="例如：环球旅行家"
         value={nickname}
         onChangeText={setNickname}
+        containerStyle={styles.inputRow}
         style={styles.largeInput}
       />
 
@@ -183,6 +196,7 @@ export const OnboardingScreen: React.FC<any> = ({ navigation }) => {
             value={birthday.toLocaleDateString()}
             editable={false}
             right={<AppInput.Icon icon="calendar" />}
+            containerStyle={styles.inputRow}
             style={styles.largeInput}
           />
         </View>
@@ -257,15 +271,19 @@ export const OnboardingScreen: React.FC<any> = ({ navigation }) => {
       {INTEREST_CATEGORIES.map((category) => (
         <View key={category.name} style={styles.categoryContainer}>
           <AppText variant="h3" style={styles.categoryName}>{category.name}</AppText>
-          <View style={styles.tagContainer}>
+          <View style={styles.tagGrid}>
             {category.options.map((interest) => (
-              <AppTag
+              <View
                 key={interest}
-                label={interest}
-                selected={interests.includes(interest)}
-                onToggle={() => toggleInterest(interest)}
-                style={styles.largeTag}
-              />
+                style={[styles.tagCell, { width: interestTagCellWidth }]}
+              >
+                <AppTag
+                  label={interest}
+                  selected={interests.includes(interest)}
+                  onToggle={() => toggleInterest(interest)}
+                  style={styles.interestTagUniform}
+                />
+              </View>
             ))}
           </View>
         </View>
@@ -337,7 +355,8 @@ const styles = StyleSheet.create({
   },
   scrollContent: {
     paddingHorizontal: SPACING.xxl,
-    paddingTop: SPACING.xl,
+    paddingTop: SPACING.xxl,
+    paddingBottom: SPACING.xl,
   },
   stepContainer: {
     flex: 1,
@@ -347,32 +366,44 @@ const styles = StyleSheet.create({
   },
   stepDesc: {
     marginBottom: SPACING.xxxl,
+    lineHeight: 24,
   },
   styleOptions: {
     gap: SPACING.md,
   },
   styleCard: {
-    padding: SPACING.xl,
+    width: '100%',
+    minHeight: 56,
+    paddingVertical: SPACING.lg,
+    paddingHorizontal: SPACING.xxl,
     borderRadius: ROUNDNESS.cardLarge,
     alignItems: 'center',
     justifyContent: 'center',
+    borderWidth: 1,
   },
-  tagContainer: {
+  tagGrid: {
     flexDirection: 'row',
     flexWrap: 'wrap',
+    gap: SPACING.md,
+  },
+  tagCell: {
+    // width 由 interestTagCellWidth 动态设置，与 gap 共同保证每行三列对齐
+  },
+  interestTagUniform: {
+    width: '100%',
+    marginRight: 0,
+    marginBottom: 0,
+    minHeight: 48,
+    paddingHorizontal: SPACING.xs,
+    paddingVertical: SPACING.sm,
+    borderRadius: ROUNDNESS.cardSmall,
+    alignSelf: 'stretch',
   },
   tag: {
     marginRight: SPACING.md,
     marginBottom: SPACING.md,
     paddingHorizontal: SPACING.lg,
     paddingVertical: SPACING.sm,
-  },
-  largeTag: {
-    marginRight: SPACING.md,
-    marginBottom: SPACING.md,
-    paddingHorizontal: SPACING.xl,
-    paddingVertical: SPACING.md,
-    borderRadius: ROUNDNESS.cardSmall,
   },
   categoryContainer: {
     marginBottom: SPACING.xl,
@@ -406,9 +437,13 @@ const styles = StyleSheet.create({
   avatarHint: {
     fontWeight: '600',
   },
-  largeInput: {
+  inputRow: {
+    width: '100%',
     marginBottom: SPACING.lg,
-    height: 60,
+  },
+  largeInput: {
+    minHeight: 56,
+    height: 56,
   },
   genderContainer: {
     marginTop: SPACING.md,

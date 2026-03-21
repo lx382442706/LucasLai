@@ -1,10 +1,11 @@
+import './global.css';
 import React, { useEffect } from 'react';
 import { LogBox } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import * as Sentry from '@sentry/react-native';
 import { DatabaseProvider } from '@nozbe/watermelondb/DatabaseProvider';
-import { database } from './src/database';
+import { database, isWatermelonDatabaseEnabled } from './src/database';
 import { ThemeProvider } from './src/theme/ThemeProvider';
 import { ToastProvider } from './src/components/global/Toast';
 import { AppErrorBoundary } from './src/components/global/AppErrorBoundary';
@@ -38,17 +39,23 @@ const App = () => {
     Sentry.captureException(new Error('Sentry Test Error from JTraveller Setup'));
   }, []);
 
+  const tree = (
+    <ThemeProvider>
+      <ToastProvider>
+        <RootNavigator />
+      </ToastProvider>
+    </ThemeProvider>
+  );
+
   return (
     <GestureHandlerRootView style={{ flex: 1 }}>
       <SafeAreaProvider>
         <AppErrorBoundary>
-          <DatabaseProvider database={database}>
-            <ThemeProvider>
-              <ToastProvider>
-                <RootNavigator />
-              </ToastProvider>
-            </ThemeProvider>
-          </DatabaseProvider>
+          {isWatermelonDatabaseEnabled && database ? (
+            <DatabaseProvider database={database}>{tree}</DatabaseProvider>
+          ) : (
+            tree
+          )}
         </AppErrorBoundary>
       </SafeAreaProvider>
     </GestureHandlerRootView>

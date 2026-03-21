@@ -22,7 +22,6 @@ export const AppButton: React.FC<AppButtonProps> = ({
     finalMode = 'text';
   } else if (variant === 'danger') {
     finalMode = 'contained';
-    // 颜色由主题处理或在此覆盖
   }
 
   return (
@@ -42,9 +41,9 @@ const styles = StyleSheet.create({
     borderRadius: ROUNDNESS.pill,
   },
   dangerButton: {
-    backgroundColor: '#EB5757', // 覆盖为危险色
+    backgroundColor: '#B85C5C', // 低饱和危险色
   },
   label: {
-    paddingVertical: 4,
+    paddingVertical: 6,
   },
 });

@@ -14,8 +14,10 @@
       "package": "com.jtraveller.app"
     },
     "web": {
+      "bundler": "metro"
     },
     "plugins": [
+      "@morrowdigital/watermelondb-expo-plugin",
       [
         "expo-image-picker",
         {

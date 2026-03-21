@@ -27,9 +27,16 @@ export const MainTabNavigator = () => {
         tabBarStyle: {
           backgroundColor: colors.surface,
           borderTopColor: colors.border,
+          borderTopWidth: 1,
+          shadowColor: '#000',
+          shadowOffset: { width: 0, height: -2 },
+          shadowOpacity: 0.04,
+          shadowRadius: 8,
+          elevation: 8,
         },
         tabBarLabelStyle: {
-          fontSize: 12,
+          fontSize: 11,
+          fontWeight: '500',
         },
       }}
     >
@@ -37,9 +44,9 @@ export const MainTabNavigator = () => {
         name="Explore"
         component={ExploreStack}
         options={{
-          tabBarLabel: '探索',
+          tabBarLabel: '首页',
           tabBarIcon: ({ color, size }) => (
-            <TabIcon name="compass" color={color} size={size} />
+            <TabIcon name="home-outline" color={color} size={size} />
           ),
         }}
       />
@@ -49,7 +56,7 @@ export const MainTabNavigator = () => {
         options={{
           tabBarLabel: '行程',
           tabBarIcon: ({ color, size }) => (
-            <TabIcon name="map-marker-multiple" color={color} size={size} />
+            <TabIcon name="map-marker-path" color={color} size={size} />
           ),
         }}
       />
@@ -57,9 +64,9 @@ export const MainTabNavigator = () => {
         name="Travel"
         component={TravelStack}
         options={{
-          tabBarLabel: '出行',
+          tabBarLabel: '发现',
           tabBarIcon: ({ color, size }) => (
-            <TabIcon name="airplane" color={color} size={size} />
+            <TabIcon name="compass-outline" color={color} size={size} />
           ),
         }}
       />
@@ -69,7 +76,7 @@ export const MainTabNavigator = () => {
         options={{
           tabBarLabel: '我的',
           tabBarIcon: ({ color, size }) => (
-            <TabIcon name="account" color={color} size={size} />
+            <TabIcon name="account-outline" color={color} size={size} />
           ),
         }}
       />

@@ -12,9 +12,9 @@ export const TravelHomeScreen: React.FC<Props> = ({ navigation }) => (
     title="出行工具"
     navigation={navigation}
     testButtons={[
-      { label: '航班搜索', screen: 'FlightSearch' },
-      { label: '汇率换算', screen: 'Currency' },
-      { label: '签证查询', screen: 'Visa' },
+      { label: '航班搜索', screen: 'FlightSearch', subtitle: '查询航班信息' },
+      { label: '汇率换算', screen: 'Currency', subtitle: '实时汇率' },
+      { label: '签证查询', screen: 'Visa', subtitle: '目的地签证要求' },
     ]}
   />
 );

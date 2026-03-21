@@ -71,4 +71,22 @@ export class MockAuthService implements AuthService {
     
     return updatedUser;
   }
+
+  async updateProfile(updates: Partial<Pick<User, 'nickname' | 'avatar'>>): Promise<User> {
+    if (UX_MOCK) await simulateDelay(MOCK_DELAYS.auth);
+
+    const session = await this.getSession();
+    if (!session) throw new Error('未登录');
+
+    const updatedUser = {
+      ...session.user,
+      ...updates,
+      updatedAt: Date.now(),
+    };
+
+    const updatedSession = { ...session, user: updatedUser };
+    await AsyncStorage.setItem(SESSION_KEY, JSON.stringify(updatedSession));
+
+    return updatedUser;
+  }
 }

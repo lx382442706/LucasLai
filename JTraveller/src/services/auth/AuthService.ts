@@ -34,4 +34,9 @@ export interface AuthService {
    * 更新用户偏好
    */
   updateUserPreferences(preferences: UserPreferences): Promise<User>;
+
+  /**
+   * 更新头像、昵称等基础资料
+   */
+  updateProfile(updates: Partial<Pick<User, 'nickname' | 'avatar'>>): Promise<User>;
 }

@@ -18,6 +18,7 @@ interface UserState {
   logout: (phone: string) => Promise<void>;
   checkSession: () => Promise<void>;
   updatePreferences: (preferences: Partial<UserPreferences>) => Promise<void>;
+  updateProfile: (updates: Partial<Pick<User, 'nickname' | 'avatar'>>) => Promise<void>;
 }
 
 export const useUserStore = create<UserState>((set, get) => ({
@@ -82,6 +83,21 @@ export const useUserStore = create<UserState>((set, get) => ({
       set({ user: updatedUser, isLoading: false });
     } catch (error: any) {
       set({ error: error.message || '更新偏好失败', isLoading: false });
+      throw error;
+    }
+  },
+
+  updateProfile: async (updates) => {
+    const currentUser = get().user;
+    if (!currentUser) return;
+
+    set({ isLoading: true });
+    try {
+      const authService = ServiceFactory.getAuthService();
+      const updatedUser = await authService.updateProfile(updates);
+      set({ user: updatedUser, isLoading: false });
+    } catch (error: any) {
+      set({ error: error.message || '更新资料失败', isLoading: false });
       throw error;
     }
   },

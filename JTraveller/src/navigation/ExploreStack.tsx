@@ -35,7 +35,7 @@ export const ExploreStack = () => {
     <Stack.Screen
       name="InspirationHome"
       component={InspirationHomeScreen}
-      options={{ title: '探索' }}
+      options={{ title: '首页' }}
     />
     <Stack.Screen
       name="ImportInspiration"

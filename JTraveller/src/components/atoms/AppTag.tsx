@@ -1,5 +1,5 @@
 import React from 'react';
-import { TouchableOpacity, StyleSheet, ViewStyle } from 'react-native';
+import { TouchableOpacity, StyleSheet, TextStyle, ViewStyle } from 'react-native';
 import { AppText } from './AppText';
 import { useAppTheme } from '../../theme/ThemeProvider';
 import { ROUNDNESS, SPACING } from '../../constants/theme';
@@ -37,7 +37,8 @@ export const AppTag: React.FC<AppTagProps> = ({
       <AppText
         variant="label"
         color={selected ? '#FFFFFF' : colors.textSecondary}
-        style={[{ fontSize: 14 }, textStyle]}
+        style={[{ fontSize: 14, textAlign: 'center' }, textStyle]}
+        numberOfLines={2}
       >
         {label}
       </AppText>
@@ -47,12 +48,15 @@ export const AppTag: React.FC<AppTagProps> = ({
 
 const styles = StyleSheet.create({
   tag: {
-    paddingHorizontal: SPACING.md,
-    paddingVertical: SPACING.xs,
+    paddingHorizontal: SPACING.sm,
+    paddingVertical: SPACING.md,
     borderRadius: ROUNDNESS.tag,
     borderWidth: 1,
     marginRight: SPACING.sm,
     marginBottom: SPACING.sm,
     alignSelf: 'flex-start',
+    justifyContent: 'center',
+    alignItems: 'center',
+    minHeight: 44,
   },
 });

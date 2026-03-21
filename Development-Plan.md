@@ -1260,31 +1260,18 @@ Task 22: 发布准备与上线 🔧
 
 #### 3.4a.1 开发内容
 
-本任务用 Python 脚本通过 Overpass API 采集 POI 基础数据。
+本任务用 Python 脚本采集 POI 基础数据：**景点/美食** 国内高德 + 国外 Overpass；**住宿** 与 Task 04c 对齐，统一使用 **SerpApi Google Hotels**（不在 Overpass 拉住宿 POI，信息更全、与 `crawl_hotels.py` 同源）。
 
 1. **安装 Python 依赖**
    ```bash
    pip install requests
    ```
 
-2. **编写 Overpass API 批量采集脚本（`scripts/fetch_osm_pois.py`）**
+2. **编写批量采集脚本（`scripts/fetch_osm_pois.py`）**
 
-   目标城市：北京、上海、东京、首尔、曼谷（5个热门城市）
-
-   查询类型：
-   ```python
-   # 景点查询
-   ATTRACTION_TAGS = ["tourism=attraction", "tourism=museum", "tourism=artwork",
-                      "tourism=viewpoint", "tourism=zoo", "tourism=theme_park"]
-   # 美食查询
-   FOOD_TAGS = ["amenity=restaurant", "amenity=cafe", "amenity=bar",
-                "amenity=food_court", "amenity=fast_food"]
-   # 住宿查询
-   ACCOMMODATION_TAGS = ["tourism=hotel", "tourism=hostel", "tourism=guest_house",
-                         "tourism=motel"]
-   ```
-
-   每城市每类别限制采集最多50条，请求间隔 ≥ 1.5秒（遵守 Overpass 使用规范）。
+   - **默认城市（省 API）**：北京、上海、东京、首尔（国内 2 + 国外 2）；全量城市加参数 `--full`。
+   - **景点 / 美食**：国内高德、国外 Overpass；每类每城最多 50 条；请求间隔 ≥ 1.5s（Overpass ≥ 2s）。
+   - **住宿**：`SERPAPI_API_KEY` + SerpApi `engine=google_hotels`；本地缓存目录 `scripts/cache/serpapi_hotels/`。
 
 3. **编写 Wikipedia 描述获取脚本（`scripts/fetch_wiki_descriptions.py`）**
    ```python
@@ -1398,7 +1385,7 @@ Task 22: 发布准备与上线 🔧
 
 #### 3.4c.1 开发内容
 
-1. **编写酒店数据爬取脚本（多源，`scripts/crawl_hotels.py` / `crawl_airbnb.py`）**
+1. **编写酒店数据爬取脚本（`scripts/crawl_hotels.py`，默认仅 SerpApi；可选 `--allow-fallback` 高德/Google Places）与 `crawl_airbnb.py`**
 
    **携程/Agoda 酒店**（参考 [zhaopeng0103/HotelSpider](https://github.com/zhaopeng0103/HotelSpider)）：
    - 目标：每城市爬取30家酒店基础信息（名称、地址、坐标、星级、价格区间）

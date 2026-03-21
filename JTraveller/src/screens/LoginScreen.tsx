@@ -199,8 +199,8 @@ const styles = StyleSheet.create({
     minHeight: SCREEN_HEIGHT * 0.55,
   },
   loginCard: {
-    paddingHorizontal: SPACING.xl,
-    paddingVertical: SPACING.lg,
+    paddingHorizontal: SPACING.xxl,
+    paddingVertical: SPACING.xl,
   },
   form: {
     width: '100%',

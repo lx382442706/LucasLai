@@ -6,13 +6,15 @@
     "android": "expo run:android",
     "ios": "expo run:ios",
     "start": "expo start",
+    "clean:android": "powershell -NoProfile -ExecutionPolicy Bypass -File ./scripts/clean-android-build.ps1",
     "lint": "eslint .",
-    "test": "jest"
+    "test": "jest",
+    "postinstall": "patch-package"
   },
   "dependencies": {
     "@expo/vector-icons": "~14.0.4",
     "@gorhom/bottom-sheet": "^5.0.0",
-    "@nozbe/watermelondb": "latest",
+    "@nozbe/watermelondb": "^0.28.0",
     "@nozbe/with-observables": "latest",
     "@react-native-async-storage/async-storage": "1.23.1",
     "@react-native-community/checkbox": "^0.5.17",
@@ -36,10 +38,11 @@
     "expo-system-ui": "~4.0.0",
     "expo-web-browser": "~14.0.0",
     "lodash": "^4.17.21",
+    "nativewind": "^4.2.3",
     "react": "18.3.1",
     "react-native": "0.76.x",
     "react-native-country-picker-modal": "^2.0.0",
-    "react-native-error-boundary": "^3.1.0",
+    "react-native-error-boundary": "1.1.17",
     "react-native-fs": "^2.20.0",
     "react-native-gesture-handler": "~2.20.0",
     "react-native-modal-datetime-picker": "^18.0.0",
@@ -64,8 +67,10 @@
     "babel-plugin-module-resolver": "^5.0.2",
     "eslint": "^8.57.0",
     "jest": "^29.7.0",
+    "patch-package": "^8.0.1",
     "prettier": "2.8.8",
     "react-test-renderer": "18.3.1",
+    "tailwindcss": "^3.4.17",
     "typescript": "~5.3.3"
   },
   "overrides": {

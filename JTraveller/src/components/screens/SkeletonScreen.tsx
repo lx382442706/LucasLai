@@ -1,72 +1,83 @@
 import React from 'react';
-import { StyleSheet, View } from 'react-native';
+import { StyleSheet, View, ScrollView } from 'react-native';
 import { AppText } from '../atoms/AppText';
-import { AppButton } from '../atoms/AppButton';
+import { MenuItem } from '../molecules/MenuItem';
 import { useAppTheme } from '../../theme/ThemeProvider';
 import { SPACING } from '../../constants/theme';
 
 interface SkeletonScreenProps {
   title: string;
   navigation?: { navigate: (screen: string, params?: object) => void };
-  /** 测试按钮：点击后执行的导航 */
+  /** 测试入口：带图标的菜单项 */
   testButtons?: Array<{
     label: string;
     screen: string;
     params?: object;
+    icon?: string;
+    subtitle?: string;
   }>;
 }
+
+const DEFAULT_ICONS: Record<string, string> = {
+  ImportInspiration: 'link-plus',
+  MyInspirations: 'heart-outline',
+  CityFilter: 'map-marker-radius',
+  CardSwipe: 'cards-outline',
+  SwipeResult: 'format-list-bulleted',
+  TripDetail: 'map-marker-path',
+  TripGenerateParams: 'magic-staff',
+  TripGenerating: 'progress-clock',
+  FlightSearch: 'airplane',
+  Currency: 'currency-usd',
+  Visa: 'passport',
+  Settings: 'cog-outline',
+  POIDetail: 'map-marker',
+  POISearch: 'magnify',
+};
 
 export const SkeletonScreen: React.FC<SkeletonScreenProps> = ({ title, navigation, testButtons = [] }) => {
   const { colors } = useAppTheme();
 
   return (
-    <View style={[styles.container, { backgroundColor: colors.background }]}>
-      <View style={styles.content}>
+    <ScrollView
+      style={[styles.container, { backgroundColor: colors.background }]}
+      contentContainerStyle={styles.content}
+      showsVerticalScrollIndicator={false}
+    >
+      <View style={styles.header}>
         <AppText variant="h2" style={styles.title}>
           {title}
         </AppText>
         <AppText variant="body" color={colors.textSecondary} style={styles.placeholder}>
-          页面骨架占位内容
+          页面开发中，敬请期待
         </AppText>
-        {testButtons.length > 0 && navigation ? (
-          <View style={styles.buttons}>
-            {testButtons.map((btn) => (
-              <AppButton
-                key={btn.screen}
-                mode="outlined"
-                onPress={() => navigation.navigate(btn.screen, btn.params)}
-                style={styles.button}
-              >
-                {btn.label}
-              </AppButton>
-            ))}
-          </View>
-        ) : null}
       </View>
-    </View>
+      {testButtons.length > 0 && navigation ? (
+        <View style={styles.menu}>
+          {testButtons.map((btn) => (
+            <MenuItem
+              key={btn.screen}
+              icon={btn.icon ?? DEFAULT_ICONS[btn.screen] ?? 'chevron-right'}
+              label={btn.label}
+              subtitle={btn.subtitle}
+              onPress={() => navigation.navigate(btn.screen, btn.params)}
+            />
+          ))}
+        </View>
+      ) : null}
+    </ScrollView>
   );
 };
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-  },
+  container: { flex: 1 },
   content: {
-    flex: 1,
-    padding: SPACING.xl,
-    justifyContent: 'center',
-    alignItems: 'center',
+    paddingHorizontal: SPACING.xl,
+    paddingTop: SPACING.xxl,
+    paddingBottom: SPACING.xxxl,
   },
-  title: {
-    marginBottom: SPACING.md,
-  },
-  placeholder: {
-    marginBottom: SPACING.xl,
-  },
-  buttons: {
-    gap: SPACING.md,
-  },
-  button: {
-    marginBottom: SPACING.sm,
-  },
+  header: { marginBottom: SPACING.xl },
+  title: { marginBottom: SPACING.xs },
+  placeholder: { lineHeight: 22 },
+  menu: { marginTop: SPACING.sm },
 });

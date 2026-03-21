@@ -1,14 +1,30 @@
-import React, { createContext, useContext, useEffect, useState } from 'react';
+import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import { useColorScheme } from 'react-native';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import { MD3LightTheme, MD3DarkTheme, PaperProvider } from 'react-native-paper';
-import { COLORS, ROUNDNESS } from '../constants/theme';
+import {
+  ACCENT_PRESETS,
+  COLORS,
+  DEFAULT_ACCENT_ID,
+  ROUNDNESS,
+  type AccentPresetId,
+} from '../constants/theme';
 
 type ThemeType = 'light' | 'dark';
+export type AppearanceMode = 'system' | 'light' | 'dark';
+
+const STORAGE_APPEARANCE = '@jtraveller_appearance';
+const STORAGE_ACCENT = '@jtraveller_accent_id';
 
 interface ThemeContextType {
   theme: ThemeType;
   isDark: boolean;
-  colors: typeof COLORS.light;
+  colors: (typeof COLORS)['light'];
+  appearance: AppearanceMode;
+  setAppearance: (mode: AppearanceMode) => void;
+  accentPresetId: AccentPresetId;
+  setAccentPresetId: (id: AccentPresetId) => void;
+  accentPresets: typeof ACCENT_PRESETS;
   toggleTheme: () => void;
 }
 
@@ -16,22 +32,67 @@ const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
 export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const systemColorScheme = useColorScheme();
-  const [theme, setTheme] = useState<ThemeType>(systemColorScheme === 'dark' ? 'dark' : 'light');
+  const [appearance, setAppearanceState] = useState<AppearanceMode>('system');
+  const [accentPresetId, setAccentPresetIdState] = useState<AccentPresetId>(DEFAULT_ACCENT_ID);
 
   useEffect(() => {
-    if (systemColorScheme && (systemColorScheme === 'light' || systemColorScheme === 'dark')) {
-      setTheme(systemColorScheme);
+    void (async () => {
+      try {
+        const [rawAppearance, rawAccent] = await Promise.all([
+          AsyncStorage.getItem(STORAGE_APPEARANCE),
+          AsyncStorage.getItem(STORAGE_ACCENT),
+        ]);
+        if (rawAppearance === 'light' || rawAppearance === 'dark' || rawAppearance === 'system') {
+          setAppearanceState(rawAppearance);
+        }
+        const validIds = new Set(ACCENT_PRESETS.map((p) => p.id));
+        if (rawAccent && validIds.has(rawAccent as AccentPresetId)) {
+          setAccentPresetIdState(rawAccent as AccentPresetId);
+        }
+      } catch {
+        /* 使用默认主题 */
+      }
+    })();
+  }, []);
+
+  const setAppearance = useCallback((mode: AppearanceMode) => {
+    setAppearanceState(mode);
+    void AsyncStorage.setItem(STORAGE_APPEARANCE, mode);
+  }, []);
+
+  const setAccentPresetId = useCallback((id: AccentPresetId) => {
+    setAccentPresetIdState(id);
+    void AsyncStorage.setItem(STORAGE_ACCENT, id);
+  }, []);
+
+  const resolvedTheme: ThemeType = useMemo(() => {
+    if (appearance === 'system') {
+      return systemColorScheme === 'dark' ? 'dark' : 'light';
     }
-  }, [systemColorScheme]);
+    return appearance;
+  }, [appearance, systemColorScheme]);
 
-  const toggleTheme = () => {
-    setTheme((prev) => (prev === 'light' ? 'dark' : 'light'));
-  };
+  const isDark = resolvedTheme === 'dark';
 
-  const isDark = theme === 'dark';
-  const currentColors = isDark ? COLORS.dark : COLORS.light;
+  const preset = useMemo(
+    () => ACCENT_PRESETS.find((p) => p.id === accentPresetId) ?? ACCENT_PRESETS[0],
+    [accentPresetId],
+  );
 
-  // 适配 React Native Paper 的主题
+  const currentColors = useMemo(() => {
+    const base = isDark ? COLORS.dark : COLORS.light;
+    return {
+      ...base,
+      primary: isDark ? preset.primaryDark : preset.primaryLight,
+      secondary: isDark ? preset.secondaryDark : preset.secondaryLight,
+    };
+  }, [isDark, preset]);
+
+  const toggleTheme = useCallback(() => {
+    const next: AppearanceMode = isDark ? 'light' : 'dark';
+    setAppearance(next);
+  }, [isDark, setAppearance]);
+
   const paperTheme = isDark
     ? {
         ...MD3DarkTheme,
@@ -43,7 +104,7 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
           surface: currentColors.surface,
           error: currentColors.error,
         },
-        roundness: ROUNDNESS.cardSmall / 4, // Paper roundness factor
+        roundness: ROUNDNESS.cardSmall / 4,
       }
     : {
         ...MD3LightTheme,
@@ -58,8 +119,32 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         roundness: ROUNDNESS.cardSmall / 4,
       };
 
+  const value = useMemo(
+    () => ({
+      theme: resolvedTheme,
+      isDark,
+      colors: currentColors,
+      appearance,
+      setAppearance,
+      accentPresetId,
+      setAccentPresetId,
+      accentPresets: ACCENT_PRESETS,
+      toggleTheme,
+    }),
+    [
+      resolvedTheme,
+      isDark,
+      currentColors,
+      appearance,
+      setAppearance,
+      accentPresetId,
+      setAccentPresetId,
+      toggleTheme,
+    ],
+  );
+
   return (
-    <ThemeContext.Provider value={{ theme, isDark, colors: currentColors, toggleTheme }}>
+    <ThemeContext.Provider value={value}>
       <PaperProvider theme={paperTheme}>{children}</PaperProvider>
     </ThemeContext.Provider>
   );

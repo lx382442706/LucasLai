@@ -1,0 +1,182 @@
+[
+  {
+    "id": "CN_JP",
+    "destinationCountry": "日本",
+    "passportNationality": "CN",
+    "visaType": "visa_required",
+    "maxStayDays": 90,
+    "notes": "需提前办理签证，单次/多次可选。单次最长15天，三年多次每次30天，五年多次每次90天。",
+    "updatedAt": 1710000000
+  },
+  {
+    "id": "CN_KR",
+    "destinationCountry": "韩国",
+    "passportNationality": "CN",
+    "visaType": "visa_required",
+    "maxStayDays": 90,
+    "notes": "需提前办理签证。济州岛免签30天。",
+    "updatedAt": 1710000000
+  },
+  {
+    "id": "CN_TH",
+    "destinationCountry": "泰国",
+    "passportNationality": "CN",
+    "visaType": "visa_on_arrival",
+    "maxStayDays": 30,
+    "notes": "落地签15天，或提前办理电子签/贴纸签最长60天。",
+    "updatedAt": 1710000000
+  },
+  {
+    "id": "CN_VN",
+    "destinationCountry": "越南",
+    "passportNationality": "CN",
+    "visaType": "e_visa",
+    "maxStayDays": 30,
+    "notes": "电子签或落地签，单次最长30天。",
+    "updatedAt": 1710000000
+  },
+  {
+    "id": "CN_SG",
+    "destinationCountry": "新加坡",
+    "passportNationality": "CN",
+    "visaType": "visa_required",
+    "maxStayDays": 30,
+    "notes": "需提前办理签证，通常给30天多次。",
+    "updatedAt": 1710000000
+  },
+  {
+    "id": "CN_MY",
+    "destinationCountry": "马来西亚",
+    "passportNationality": "CN",
+    "visaType": "e_visa",
+    "maxStayDays": 30,
+    "notes": "电子签(eNTRI/eVISA)，最长30天。",
+    "updatedAt": 1710000000
+  },
+  {
+    "id": "CN_ID",
+    "destinationCountry": "印度尼西亚",
+    "passportNationality": "CN",
+    "visaType": "visa_on_arrival",
+    "maxStayDays": 30,
+    "notes": "落地签30天，或免签30天（巴厘岛等指定口岸）。",
+    "updatedAt": 1710000000
+  },
+  {
+    "id": "CN_PH",
+    "destinationCountry": "菲律宾",
+    "passportNationality": "CN",
+    "visaType": "visa_required",
+    "maxStayDays": 30,
+    "notes": "需提前办理签证，或持有效美签/申根签可免签7天。",
+    "updatedAt": 1710000000
+  },
+  {
+    "id": "CN_KH",
+    "destinationCountry": "柬埔寨",
+    "passportNationality": "CN",
+    "visaType": "e_visa",
+    "maxStayDays": 30,
+    "notes": "电子签或落地签，最长30天。",
+    "updatedAt": 1710000000
+  },
+  {
+    "id": "CN_LK",
+    "destinationCountry": "斯里兰卡",
+    "passportNationality": "CN",
+    "visaType": "e_visa",
+    "maxStayDays": 30,
+    "notes": "电子签(ETA)，最长30天。",
+    "updatedAt": 1710000000
+  },
+  {
+    "id": "CN_MV",
+    "destinationCountry": "马尔代夫",
+    "passportNationality": "CN",
+    "visaType": "visa_free",
+    "maxStayDays": 30,
+    "notes": "免签30天。",
+    "updatedAt": 1710000000
+  },
+  {
+    "id": "CN_TR",
+    "destinationCountry": "土耳其",
+    "passportNationality": "CN",
+    "visaType": "e_visa",
+    "maxStayDays": 30,
+    "notes": "电子签，最长30天。",
+    "updatedAt": 1710000000
+  },
+  {
+    "id": "CN_AE",
+    "destinationCountry": "阿联酋",
+    "passportNationality": "CN",
+    "visaType": "visa_free",
+    "maxStayDays": 30,
+    "notes": "免签30天（迪拜、阿布扎比等）。",
+    "updatedAt": 1710000000
+  },
+  {
+    "id": "CN_GB",
+    "destinationCountry": "英国",
+    "passportNationality": "CN",
+    "visaType": "visa_required",
+    "maxStayDays": 180,
+    "notes": "需提前办理签证，标准访客签最长180天。",
+    "updatedAt": 1710000000
+  },
+  {
+    "id": "CN_FR",
+    "destinationCountry": "法国",
+    "passportNationality": "CN",
+    "visaType": "visa_required",
+    "maxStayDays": 90,
+    "notes": "申根签证，90天内可多次入境申根区。",
+    "updatedAt": 1710000000
+  },
+  {
+    "id": "CN_DE",
+    "destinationCountry": "德国",
+    "passportNationality": "CN",
+    "visaType": "visa_required",
+    "maxStayDays": 90,
+    "notes": "申根签证，90天内可多次入境申根区。",
+    "updatedAt": 1710000000
+  },
+  {
+    "id": "CN_IT",
+    "destinationCountry": "意大利",
+    "passportNationality": "CN",
+    "visaType": "visa_required",
+    "maxStayDays": 90,
+    "notes": "申根签证，90天内可多次入境申根区。",
+    "updatedAt": 1710000000
+  },
+  {
+    "id": "CN_ES",
+    "destinationCountry": "西班牙",
+    "passportNationality": "CN",
+    "visaType": "visa_required",
+    "maxStayDays": 90,
+    "notes": "申根签证，90天内可多次入境申根区。",
+    "updatedAt": 1710000000
+  },
+  {
+    "id": "CN_US",
+    "destinationCountry": "美国",
+    "passportNationality": "CN",
+    "visaType": "visa_required",
+    "maxStayDays": 180,
+    "notes": "需提前办理B1/B2签证，通常给10年多次，每次最长180天。",
+    "updatedAt": 1710000000
+  },
+  {
+    "id": "CN_AU",
+    "destinationCountry": "澳大利亚",
+    "passportNationality": "CN",
+    "visaType": "visa_required",
+    "maxStayDays": 90,
+    "notes": "需提前办理访客签证，通常给一年多次，每次最长90天。",
+    "updatedAt": 1710000000
+  }
+]

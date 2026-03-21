@@ -4,13 +4,25 @@ import { StackActions } from '@react-navigation/native';
 import { AppText } from '../components/atoms/AppText';
 import { AppButton } from '../components/atoms/AppButton';
 import { AppTag } from '../components/atoms/AppTag';
+import { MenuItem } from '../components/molecules/MenuItem';
 import { useAppTheme } from '../theme/ThemeProvider';
-import { SPACING, ROUNDNESS } from '../constants/theme';
+import { SPACING, ROUNDNESS, SHADOWS } from '../constants/theme';
 import { useUserStore } from '../stores/userStore';
+import type { UserPreferences } from '../types/user';
+
+const TRAVEL_STYLE_LABELS: Record<UserPreferences['travelStyle'], string> = {
+  budget: '经济实惠',
+  quality: '舒适品质',
+  luxury: '奢华享受',
+  adventure: '户外探险',
+  culture: '人文深度',
+};
 
 export const ProfileScreen: React.FC<any> = ({ navigation }) => {
   const { colors } = useAppTheme();
   const { user, logout } = useUserStore();
+
+  if (!user) return null;
 
   const handleLogout = () => {
     Alert.alert('退出登录', '确定要退出当前账号吗？', [
@@ -27,11 +39,9 @@ export const ProfileScreen: React.FC<any> = ({ navigation }) => {
     ]);
   };
 
-  if (!user) return null;
-
   return (
     <ScrollView style={[styles.container, { backgroundColor: colors.background }]}>
-      <View style={[styles.header, { backgroundColor: colors.surface }]}>
+      <View style={[styles.header, { backgroundColor: colors.surface, borderColor: colors.border }]}>
         <View style={styles.avatarContainer}>
           {user.avatar ? (
             <Image source={{ uri: user.avatar }} style={styles.avatar} />
@@ -48,26 +58,24 @@ export const ProfileScreen: React.FC<any> = ({ navigation }) => {
       </View>
 
       <View style={styles.section}>
-        <AppButton
-          mode="outlined"
+        <MenuItem
+          icon="cog-outline"
+          label="设置"
+          subtitle="主题、头像与旅行偏好"
           onPress={() => navigation.navigate('Settings')}
-          style={styles.settingsButton}
-        >
-          设置
-        </AppButton>
+        />
       </View>
 
       <View style={styles.section}>
         <AppText variant="h3" style={styles.sectionTitle}>旅行偏好</AppText>
-        <View style={[styles.card, { backgroundColor: colors.surface }]}>
+        <View style={[styles.card, { backgroundColor: colors.surface, borderColor: colors.border }]}>
           <View style={styles.infoRow}>
             <AppText variant="body" color={colors.textSecondary}>旅行风格</AppText>
             <AppText variant="body" weight="600">
-              {user.preferences.travelStyle === 'budget' ? '经济实惠' : 
-               user.preferences.travelStyle === 'quality' ? '舒适品质' : '奢华享受'}
+              {TRAVEL_STYLE_LABELS[user.preferences.travelStyle]}
             </AppText>
           </View>
-          <View style={styles.divider} />
+          <View style={[styles.divider, { backgroundColor: colors.border }]} />
           <View style={styles.infoRow}>
             <AppText variant="body" color={colors.textSecondary}>兴趣标签</AppText>
             <View style={styles.tagContainer}>
@@ -99,9 +107,13 @@ const styles = StyleSheet.create({
   header: {
     alignItems: 'center',
     paddingVertical: SPACING.huge,
+    paddingHorizontal: SPACING.xl,
     borderBottomLeftRadius: ROUNDNESS.bottomSheet,
     borderBottomRightRadius: ROUNDNESS.bottomSheet,
-    marginBottom: SPACING.lg,
+    marginBottom: SPACING.xl,
+    borderWidth: 1,
+    borderTopWidth: 0,
+    ...SHADOWS.card,
   },
   avatarContainer: {
     marginBottom: SPACING.md,
@@ -123,15 +135,17 @@ const styles = StyleSheet.create({
   },
   section: {
     paddingHorizontal: SPACING.xl,
-    marginBottom: SPACING.xl,
+    marginBottom: SPACING.xxl,
   },
   sectionTitle: {
     marginBottom: SPACING.md,
     marginLeft: SPACING.xs,
   },
   card: {
-    padding: SPACING.lg,
+    padding: SPACING.xl,
     borderRadius: ROUNDNESS.cardLarge,
+    borderWidth: 1,
+    ...SHADOWS.card,
   },
   infoRow: {
     flexDirection: 'row',
@@ -141,8 +155,7 @@ const styles = StyleSheet.create({
   },
   divider: {
     height: 1,
-    backgroundColor: '#EEEEEE',
-    marginVertical: SPACING.xs,
+    marginVertical: SPACING.sm,
   },
   tagContainer: {
     flexDirection: 'row',
@@ -156,8 +169,5 @@ const styles = StyleSheet.create({
   },
   logoutButton: {
     marginTop: SPACING.xl,
-  },
-  settingsButton: {
-    marginBottom: SPACING.lg,
   },
 });

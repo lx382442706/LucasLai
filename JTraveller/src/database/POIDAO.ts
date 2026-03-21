@@ -1,23 +1,35 @@
-import { database } from './index';
+import { database, isWatermelonDatabaseEnabled } from './index';
 import POIModel from './POIModel';
 import { POI } from '../types/DataContract';
 
+function requireDatabase() {
+  if (!database) {
+    throw new Error(
+      'WatermelonDB 未启用：请使用包含原生模块的开发构建（expo run:android），勿在 Expo Go 中依赖本地 POI 库。',
+    );
+  }
+  return database;
+}
+
 export class POIDAO {
   static async getAllPOIs(): Promise<POIModel[]> {
-    return await database.get<POIModel>('pois').query().fetch();
+    if (!isWatermelonDatabaseEnabled) return [];
+    return await requireDatabase().get<POIModel>('pois').query().fetch();
   }
 
   static async getPOIById(id: string): Promise<POIModel | null> {
+    if (!isWatermelonDatabaseEnabled) return null;
     try {
-      return await database.get<POIModel>('pois').find(id);
+      return await requireDatabase().get<POIModel>('pois').find(id);
     } catch {
       return null;
     }
   }
 
   static async createPOI(poiData: Omit<POI, 'id' | 'createdAt' | 'updatedAt'>): Promise<POIModel> {
-    return await database.write(async () => {
-      return await database.get<POIModel>('pois').create((poi) => {
+    const db = requireDatabase();
+    return await db.write(async () => {
+      return await db.get<POIModel>('pois').create((poi) => {
         poi.name = poiData.name;
         poi.city = poiData.city;
         poi.category = poiData.category;
@@ -39,7 +51,8 @@ export class POIDAO {
     const poi = await this.getPOIById(id);
     if (!poi) throw new Error(`POI with id ${id} not found`);
 
-    return await database.write(async () => {
+    const db = requireDatabase();
+    return await db.write(async () => {
       return await poi.update((p) => {
         if (updateData.name !== undefined) p.name = updateData.name;
         if (updateData.city !== undefined) p.city = updateData.city;
@@ -62,7 +75,8 @@ export class POIDAO {
     const poi = await this.getPOIById(id);
     if (!poi) return;
 
-    await database.write(async () => {
+    const db = requireDatabase();
+    await db.write(async () => {
       await poi.markAsDeleted(); // WatermelonDB uses soft delete by default
       await poi.destroyPermanently(); // If you want to delete it from disk
     });

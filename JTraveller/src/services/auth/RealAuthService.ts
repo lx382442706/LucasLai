@@ -26,4 +26,8 @@ export class RealAuthService implements AuthService {
     // TODO: 实现 Supabase Database update
     throw new Error('RealAuthService not implemented');
   }
+
+  async updateProfile(_updates: Partial<Pick<User, 'nickname' | 'avatar'>>): Promise<User> {
+    throw new Error('RealAuthService not implemented');
+  }
 }

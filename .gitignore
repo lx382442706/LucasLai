@@ -1,27 +1,26 @@
-# Dependencies
-node_modules/
-
-# Expo
-.expo/
-
-# IDE / Editor
-.cursor/
-.idea/
-.vscode/
-
-# OS
-.DS_Store
-Thumbs.db
-
-# Build / Logs
-*.log
-dist/
-build/
-
-# Archives (optional - remove if you want to track)
-*.tar.gz
-
-# Environment / Secrets
+# 环境变量与密钥（切勿提交）
 .env
-.env.*
-!.env.example
+.env.local
+.env.*.local
+
+# Expo / React Native 应用内 env（与根目录 .env 分开）
+JTraveller/.env
+JTraveller/.env.local
+JTraveller/.env.*
+!JTraveller/.env.example
+
+# Python
+venv/
+scripts/cache/
+__pycache__/
+*.py[cod]
+*.pyo
+.Python
+
+# 依赖与本地工具（勿提交）
+node_modules/
+.expo/
+.cursor/
+
+# 大体积二进制 / 归档
+*.tar.gz

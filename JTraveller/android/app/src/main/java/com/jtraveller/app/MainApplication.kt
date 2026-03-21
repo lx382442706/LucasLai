@@ -1,6 +1,9 @@
 package com.jtraveller.app
 
+
 import android.app.Application
+import com.nozbe.watermelondb.jsi.WatermelonDBJSIPackage
+
 import android.content.res.Configuration
 
 import com.facebook.react.PackageList
@@ -22,9 +25,10 @@ class MainApplication : Application(), ReactApplication {
         this,
         object : DefaultReactNativeHost(this) {
           override fun getPackages(): List<ReactPackage> {
-            val packages = PackageList(this).packages
-            // Packages that cannot be autolinked yet can be added manually here, for example:
-            // packages.add(new MyReactNativePackage());
+            val packages = PackageList(this).packages.toMutableList()
+            // WatermelonDBPackage（含 WMDatabaseBridge）已由 RN autolinking 注入，勿重复 add，否则会 override 报错
+            // JSI 子工程 :watermelondb-jsi 需显式注册
+            packages.add(WatermelonDBJSIPackage())
             return packages
           }
 
@@ -33,7 +37,8 @@ class MainApplication : Application(), ReactApplication {
           override fun getUseDeveloperSupport(): Boolean = BuildConfig.DEBUG
 
           override val isNewArchEnabled: Boolean = BuildConfig.IS_NEW_ARCHITECTURE_ENABLED
-          override val isHermesEnabled: Boolean = BuildConfig.IS_HERMES_ENABLED
+          
+        override val isHermesEnabled: Boolean = BuildConfig.IS_HERMES_ENABLED
       }
   )
 
@@ -44,8 +49,8 @@ class MainApplication : Application(), ReactApplication {
     super.onCreate()
     SoLoader.init(this, OpenSourceMergedSoMapping)
     if (BuildConfig.IS_NEW_ARCHITECTURE_ENABLED) {
-      // If you opted-in for the New Architecture, we load the native entry point for this app.
-      load()
+      // 保留旧 Bridge，避免 Bridgeless 下 WatermelonDB 等依赖 CatalystInstance/WMDatabaseBridge 的模块崩溃
+      load(bridgelessEnabled = false)
     }
     ApplicationLifecycleDispatcher.onApplicationCreate(this)
   }

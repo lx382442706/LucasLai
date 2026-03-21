@@ -1,0 +1,27 @@
+diff --git a/node_modules/@nozbe/watermelondb/adapters/sqlite/makeDispatcher/index.native.js b/node_modules/@nozbe/watermelondb/adapters/sqlite/makeDispatcher/index.native.js
+index 9f3bd8b..2cdf81b 100644
+--- a/node_modules/@nozbe/watermelondb/adapters/sqlite/makeDispatcher/index.native.js
++++ b/node_modules/@nozbe/watermelondb/adapters/sqlite/makeDispatcher/index.native.js
+@@ -110,7 +110,8 @@ var initializeJSI = function () {
+     return true;
+   }
+   var bridge = WMDatabaseBridge;
+-  if (bridge.initializeJSI) {
++  // Bridgeless 下 WMDatabaseBridge 常为 null，必须判空否则会抛 TypeError 并阻断 WMDatabaseJSIBridge 分支
++  if (bridge && bridge.initializeJSI) {
+     try {
+       bridge.initializeJSI();
+       return !!global.nativeWatermelonCreateAdapter;
+diff --git a/node_modules/@nozbe/watermelondb/src/adapters/sqlite/makeDispatcher/index.native.js b/node_modules/@nozbe/watermelondb/src/adapters/sqlite/makeDispatcher/index.native.js
+index 1551b46..b426e99 100644
+--- a/node_modules/@nozbe/watermelondb/src/adapters/sqlite/makeDispatcher/index.native.js
++++ b/node_modules/@nozbe/watermelondb/src/adapters/sqlite/makeDispatcher/index.native.js
+@@ -135,7 +135,7 @@ const initializeJSI = () => {
+   }
+ 
+   const bridge = WMDatabaseBridge
+-  if (bridge.initializeJSI) {
++  if (bridge && bridge.initializeJSI) {
+     try {
+       bridge.initializeJSI()
+       return !!global.nativeWatermelonCreateAdapter

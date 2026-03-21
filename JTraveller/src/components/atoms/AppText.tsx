@@ -8,6 +8,7 @@ interface AppTextProps extends TextProps {
   color?: string;
   align?: 'auto' | 'left' | 'right' | 'center' | 'justify';
   weight?: TextStyle['fontWeight'];
+  className?: string;
 }
 
 export const AppText: React.FC<AppTextProps> = ({
@@ -16,6 +17,7 @@ export const AppText: React.FC<AppTextProps> = ({
   align,
   weight,
   style,
+  className,
   children,
   ...props
 }) => {
@@ -29,7 +31,7 @@ export const AppText: React.FC<AppTextProps> = ({
   };
 
   return (
-    <Text style={[textStyle, style]} {...props}>
+    <Text style={[textStyle, style]} className={className} {...props}>
       {children}
     </Text>
   );

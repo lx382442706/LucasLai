@@ -32,7 +32,7 @@ export const ConfirmDialog: React.FC<ConfirmDialogProps> = ({
 
   return (
     <View style={styles.overlay}>
-      <View style={[styles.dialog, { backgroundColor: colors.surface }]}>
+      <View style={[styles.dialog, { backgroundColor: colors.surface, borderColor: colors.border }]}>
         <AppText variant="h3" style={styles.title}>
           {title}
         </AppText>
@@ -72,19 +72,20 @@ const styles = StyleSheet.create({
   dialog: {
     width: '100%',
     borderRadius: 16,
-    padding: SPACING.lg,
-    elevation: 5,
+    padding: SPACING.xl,
+    borderWidth: 1,
     shadowColor: '#000',
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.25,
-    shadowRadius: 3.84,
+    shadowOffset: { width: 0, height: 1 },
+    shadowOpacity: 0.04,
+    shadowRadius: 6,
+    elevation: 2,
   },
   title: {
     marginBottom: SPACING.md,
   },
   content: {
     marginBottom: SPACING.xl,
-    lineHeight: 22,
+    lineHeight: 24,
   },
   actions: {
     flexDirection: 'row',

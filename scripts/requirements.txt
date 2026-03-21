@@ -1,0 +1,8 @@
+# Task 04a/04b/04c: POI 种子数据、图片与住宿采集 / 打包
+# 与主项目 Node/React Native 隔离
+requests>=2.28.0
+python-dotenv>=1.0.0
+Pillow>=10.0.0
+# 可选：crawl_hotels.py 中 --scrapegraph-per-city>0 时需安装
+# pip install scrapegraph-py
+# 并配置 SGAI_API_KEY（见 .env.example）

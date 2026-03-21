@@ -9,7 +9,7 @@
 | :--- | :--- | :--- |
 | @gorhom/bottom-sheet | ^5.2.8 | 底部抽屉组件 |
 | nativewind | ^4.2.3 | Tailwind CSS for React Native |
-| react-native-error-boundary | ^3.1.0 | 错误边界处理 |
+| react-native-error-boundary | 1.1.17 | 错误边界处理（1.1.17 无 safe-area-context peer，兼容 Expo SDK 52） |
 | react-native-gesture-handler | ^2.30.0 | 手势处理 |
 | react-native-paper | ^5.15.0 | UI 组件库 |
 | react-native-reanimated | ^4.2.2 | 动画引擎 |
@@ -21,10 +21,11 @@
 ### JTraveller 目录 (d:\J-Traveller\JTraveller\package.json)
 | 库名 | 版本号 | 说明 |
 | :--- | :--- | :--- |
+| nativewind | ^4.2.3 | Tailwind CSS for React Native |
 | @expo/vector-icons | ~14.0.4 | 图标库 |
 | @gorhom/bottom-sheet | ^5.0.0 | 底部抽屉组件 |
-| @nozbe/watermelondb | latest | 数据库 (WatermelonDB) |
-| @nozbe/with-observables | latest | 响应式数据绑定 |
+| @nozbe/watermelondb | ^0.28.0 | 数据库 (WatermelonDB，>=0.27.1 支持 RN 0.73+ Bridgeless) |
+| @nozbe/with-observables | ^0.28.0 | 响应式数据绑定 |
 | @react-native-async-storage/async-storage | 1.23.1 | 本地存储 |
 | expo | ~52.0.37 | Expo SDK |
 | expo-blur | ~14.0.3 | 高斯模糊效果 |
@@ -65,7 +66,21 @@
 | jest | ^29.7.0 | 测试框架 |
 | jest-expo | ~52.0.5 | Expo Jest 预设 |
 | react-test-renderer | 18.3.1 | React 测试渲染器 |
+| tailwindcss | ^3.4.17 | Tailwind CSS（NativeWind 依赖） |
 | typescript | ~5.3.3 | TypeScript 编译器 |
 
+## Python 脚本依赖 (scripts/requirements.txt)
+
+> Task 04a 数据采集脚本独立于主项目，与 Node/React Native 无冲突。
+
+| 库名 | 版本号 | 说明 |
+| :--- | :--- | :--- |
+| requests | >=2.28.0 | HTTP 请求（Overpass API、高德 API） |
+| python-dotenv | >=1.0.0 | 从 .env 加载环境变量，保护 API Key 不提交 |
+| scrapling | （可选，未锁定） | 自适应爬虫框架 [Scrapling](https://github.com/D4Vinci/Scrapling)；需 fetchers 时 `pip install "scrapling[fetchers]"` 并执行 `scrapling install`。Cursor 规则见 `.cursor/rules/scrapling.mdc` |
+
 ## 变更记录 (Change Log)
+- **2026-03-21**: Cursor 开发参考新增 Scrapling（`.cursor/rules/scrapling.mdc`）；`dependencies.md` 记录为可选 Python 依赖。
+- **2026-03-19**: 新增 python-dotenv，支持从 .env 加载 AMAP_KEY，避免密钥泄露。
+- **2026-03-19**: 新增 Python 脚本依赖（Task 04a），`scripts/requirements.txt` 仅含 requests。
 - **2026-03-18**: 初始化 `dependencies.md` 文件，同步当前项目所有 `package.json` 中的依赖版本。
